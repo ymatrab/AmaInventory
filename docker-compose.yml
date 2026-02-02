@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - /app/db.sqlite3
+    environment:
+      - DEBUG=True
+    networks:
+      - amainventory-network
+
+  frontend:
+    build:
+      context: .
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/backend
+    depends_on:
+      - backend
+    environment:
+      - VITE_PROXY_TARGET=http://backend:8000
+    networks:
+      - amainventory-network
+
+networks:
+  amainventory-network:
+    driver: bridge

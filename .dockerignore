@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.gitignore
+README.md
+backend/
+.vscode/
+.idea/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
